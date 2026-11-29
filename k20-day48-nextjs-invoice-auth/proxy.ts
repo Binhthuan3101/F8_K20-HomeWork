@@ -1,30 +1,17 @@
-import { jwtVerify } from "jose";
-import { NextRequest, NextResponse } from "next/server";
-
-const SESSION_COOKIE_NAME = "invoice_session";
-async function isAuthenticated(request: NextRequest): Promise<boolean> {
-  const secret = process.env.SESSION_SECRET;
-  const token = request.cookies.get(SESSION_COOKIE_NAME)?.value;
-  if (!secret || !token) return false;
-
-  try {
-    await jwtVerify(token, new TextEncoder().encode(secret));
-    return true;
-  } catch {
-    return false;
-  }
-}
+import { NextResponse, type NextRequest } from "next/server";
+import { SESSION_COOKIE_NAME, verifySessionToken } from "@/lib/auth";
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  const isLoggedIn = await isAuthenticated(request);
+  const token = request.cookies.get(SESSION_COOKIE_NAME)?.value;
+  const session = await verifySessionToken(token);
+  const loggedIn = Boolean(session);
 
-  // Nếu chưa đăng nhập vào trang dashboard bị đẩy về login
-  if (pathname.startsWith("/dashboard") && !isLoggedIn) {
+  if (pathname.startsWith("/dashboard") && !loggedIn) {
     return NextResponse.redirect(new URL("/login", request.url));
   }
 
-  if (pathname === "/login" && isLoggedIn) {
+  if (pathname === "/login" && loggedIn) {
     return NextResponse.redirect(new URL("/dashboard", request.url));
   }
 
