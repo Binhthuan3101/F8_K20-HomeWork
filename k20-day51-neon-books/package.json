@@ -1,0 +1,19 @@
+{
+  "dependencies": {
+    "pg": "^8.23.1"
+  },
+  "name": "k20-day51-neon-books",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "devDependencies": {},
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "db:setup": "node --env-file=.env src/run-sql.js src/setup.sql",
+    "queries": "node --env-file=.env src/queries.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module"
+}
