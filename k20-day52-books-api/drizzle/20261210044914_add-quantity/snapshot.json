@@ -1,0 +1,47 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "0f82d035-5a69-4321-aeda-32cd81cb7b24",
+  "prevIds": [
+    "302f463c-c262-4500-b468-94ae938533eb"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "books",
+        "quantity"
+      ],
+      "writes": [
+        "s|col|public.books.quantity",
+        "n|col|public.books.quantity",
+        "e|col|public.books.quantity"
+      ],
+      "reads": [
+        "n|tbl|public.books",
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "books",
+        "name": "quantity",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "1",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    }
+  ]
+}
