@@ -76,7 +76,7 @@ app.post("/movies", (req, res) => {
 });
 
 app.put("/movies/:id", (req, res) => {
-  if (!isValidMovie) {
+  if (!isValidMovie(req.body)) {
     return res.status(400).json({ message: "Invalid title or year" });
   }
   const index = movies.findIndex((movie) => movie.id === Number(req.params.id));

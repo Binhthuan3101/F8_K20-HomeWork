@@ -1,0 +1,15 @@
+import express from "express";
+import booksRoute from "./routes/book.route.js";
+const app = express();
+app.use(express.json());
+app.use("/books", booksRoute);
+app.use((err, req, res, next) => {
+  if (err instanceof SyntaxError && err.status === 404 && "body" in err) {
+    return res.status(400).json({ error: "JSON Gửi lên không hợp lệ." });
+  }
+  console.error(err);
+  return res.status(500).json({ error: "Lỗi hệ thống máy chủ." });
+});
+app.listen(8080, () => {
+  console.log("Server is running on http://localhost:8080");
+});
