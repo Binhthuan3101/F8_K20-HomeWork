@@ -1,0 +1,33 @@
+import express from "express";
+import cookieParser from "cookie-parser";
+import { pinoHttp } from "pino-http";
+import productRoute from "./routes/product.route.js";
+import authRoute from "./routes/auth.route.js";
+import { errorHanlder, notFound } from "./middleware/error.js";
+import { logger } from "./logger.js";
+import env from "./env.js";
+
+const app = express();
+
+app.use(
+  pinoHttp({
+    logger,
+    serializers: {
+      req: (req) => ({ method: req.method, url: req.url }),
+      res: (res) => ({ statusCode: res.statusCode }),
+    },
+  }),
+);
+app.use(express.json());
+app.use(cookieParser());
+app.use(express.static("public"));
+
+app.use("/auth", authRoute);
+app.use("/products", productRoute);
+
+app.use(notFound);
+app.use(errorHanlder);
+
+app.listen(env.PORT, () => {
+  logger.info("server is running on http://localhost:8080");
+});
