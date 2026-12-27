@@ -1,0 +1,47 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "415e130a-dc3a-4ed3-9def-6dedd9b8f047",
+  "prevIds": [
+    "861a99d8-fe06-4307-9875-6988349d0cd0"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "books",
+        "cover_url"
+      ],
+      "writes": [
+        "s|col|public.books.cover_url",
+        "n|col|public.books.cover_url",
+        "e|col|public.books.cover_url"
+      ],
+      "reads": [
+        "n|tbl|public.books",
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "books",
+        "name": "cover_url",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    }
+  ]
+}
