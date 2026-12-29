@@ -5,7 +5,7 @@ const FIFTEEN_MINUTES_MS = 15 * 60 * 1000;
 export const globalLimiter = rateLimit({
   windowMs: FIFTEEN_MINUTES_MS,
   max: 300,
-  standardHeaders: true,
+  standardHeaders: "draft-8",
   legacyHeaders: false,
   handler: (req, res) => {
     return res
@@ -18,7 +18,7 @@ export const authFailedLimiter = rateLimit({
   windowMs: FIFTEEN_MINUTES_MS,
   max: 5,
   skipSuccessfulRequests: true,
-  standardHeaders: true,
+  standardHeaders: "draft-8",
   legacyHeaders: false,
   handler: (req, res) => {
     return res.status(429).json({
@@ -31,14 +31,12 @@ export const authFailedLimiter = rateLimit({
 export const forgotPasswordLimiter = rateLimit({
   windowMs: FIFTEEN_MINUTES_MS,
   max: 3,
-  standardHeaders: true,
+  standardHeaders: "draft-8",
   legacyHeaders: false,
   handler: (req, res) => {
-    return res
-      .status(429)
-      .json({
-        message:
-          "Bạn đã yêu cầu đặt lại mật khẩu quá nhiều lần, vui lòng thử lại sau 15 phút",
-      });
+    return res.status(429).json({
+      message:
+        "Bạn đã yêu cầu đặt lại mật khẩu quá nhiều lần, vui lòng thử lại sau 15 phút",
+    });
   },
 });
